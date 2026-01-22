@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Statistics</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>📊 Class Statistics</h2>
+
+{% if subject_avg %}
+
+  <p><b>Class Average:</b> {{ class_avg }}</p>
+
+  <h3>Subject Statistics</h3>
+  <p>Maths → Avg: {{ subject_avg.maths }} | Max: {{ subject_max.maths }} | Min: {{ subject_min.maths }}</p>
+  <p>Python → Avg: {{ subject_avg.python }} | Max: {{ subject_max.python }} | Min: {{ subject_min.python }}</p>
+  <p>ECE → Avg: {{ subject_avg.ece }} | Max: {{ subject_max.ece }} | Min: {{ subject_min.ece }}</p>
+
+  <h3>🏆 Student Rankings</h3>
+  <table>
+      <tr>
+          <th>Rank</th>
+          <th>Roll</th>
+          <th>Name</th>
+          <th>Average</th>
+      </tr>
+
+      {% for s in rankings %}
+      <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ s.roll }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.avg }}</td>
+      </tr>
+      {% endfor %}
+  </table>
+
+  <canvas id="barChart"></canvas>
+
+  <script>
+      const subjectData = JSON.parse('{{ subject_avg | tojson | safe }}');
+
+      const data = {
+          labels: ["Maths", "Python", "ECE"],
+          datasets: [{
+              label: "Average Marks",
+              data: [
+                  subjectData.maths,
+                  subjectData.python,
+                  subjectData.ece
+              ],
+              backgroundColor: ["#3498db", "#2ecc71", "#e67e22"]
+          }]
+      };
+
+      new Chart(document.getElementById("barChart"), {
+          type: "bar",
+          data: data,
+          options: {
+              responsive: true,
+              scales: {
+                  y: { beginAtZero: true }
+              }
+          }
+      });
+  </script>
+
+{% else %}
+  <p>No student data available yet.</p>
+{% endif %}
+
+<a href="/">⬅ Back</a>
+</body>
+</html>

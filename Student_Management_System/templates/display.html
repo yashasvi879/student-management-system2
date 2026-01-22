@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>All Students</h2>
+
+<table>
+<tr>
+<th>Roll</th><th>Name</th><th>Maths</th><th>Python</th><th>ECE</th><th>Action</th>
+</tr>
+
+{% for s in students %}
+<tr>
+<td>{{s.roll}}</td>
+<td>{{s.name}}</td>
+<td>{{s.grades.maths}}</td>
+<td>{{s.grades.python}}</td>
+<td>{{s.grades.ece}}</td>
+<td>
+<a class="btn delete" href="/delete/{{s.roll}}">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/">Back</a>
+</body>
+</html>

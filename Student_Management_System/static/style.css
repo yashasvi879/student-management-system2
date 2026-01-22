@@ -1,0 +1,76 @@
+/* ---- Global ---- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7ff;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* ---- Header ---- */
+header {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 38px;
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #666;
+  font-size: 18px;
+}
+
+/* ---- Menu ---- */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  text-decoration: none;
+  color: #333;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.card p {
+  margin: 8px 0 20px;
+  color: #666;
+}
+
+.card button {
+  background: #4b6cff;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.card button:hover {
+  background: #3a53d6;
+}

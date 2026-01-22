@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Students</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Search Students</h2>
+
+  <form method="POST">
+      <input type="text" name="keyword" placeholder="Enter name or partial name" required>
+      <button type="submit">Search</button>
+  </form>
+
+  <div class="results">
+    {% if results %}
+      <h3>Results:</h3>
+      {% for s in results %}
+        <div class="student-card">
+          <p><b>Roll:</b> {{ s.roll }}</p>
+          <p><b>Name:</b> {{ s.name }}</p>
+          <p><b>Age:</b> {{ s.age }}</p>
+          <p><b>Class:</b> {{ s.class }}</p>
+          <p><b>Gender:</b> {{ s.gender }}</p>
+          <p><b>Maths:</b> {{ s.grades.maths }}</p>
+          <p><b>Python:</b> {{ s.grades.python }}</p>
+          <p><b>ECE:</b> {{ s.grades.ece }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No results found.</p>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

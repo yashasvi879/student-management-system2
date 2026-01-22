@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Update Student</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Update Student</h2>
+
+  <form method="POST">
+      <label>Roll No</label>
+      <input type="number" name="roll" required>
+
+      <label>Name</label>
+      <input type="text" name="name" required>
+
+      <label>Age</label>
+      <input type="number" name="age" required>
+
+      <label>Class</label>
+      <input type="text" name="class" required>
+
+      <label>Gender</label>
+      <select name="gender">
+          <option>Male</option>
+          <option>Female</option>
+      </select>
+
+      <label>Maths</label>
+      <input type="number" name="maths" required>
+
+      <label>Python</label>
+      <input type="number" name="python" required>
+
+      <label>ECE</label>
+      <input type="number" name="ece" required>
+
+      <button type="submit">Update Student</button>
+  </form>
+
+  <p>{{ message }}</p>
+</div>
+
+</body>
+</html>
